@@ -25,9 +25,12 @@
 
       <!-- Content -->
       <div class="flex flex-col justify-center">
-        <h1 id="bookTitle" class="text-3xl md:text-4xl font-bold mb-4">
-          Amazon Book Download
+        <h1 id="bookTitle" class="text-3xl md:text-4xl font-bold mb-2">
+          Amazon Book Title
         </h1>
+        <p id="bookAuthor" class="text-gray-500 mb-4">
+          by Author Name
+        </p>
 
         <p class="text-gray-600 mb-6">
           This landing page is automatically generated using an Amazon ASIN code.
@@ -72,6 +75,8 @@
 
     const params = new URLSearchParams(window.location.search);
     const asin = params.get('asin');
+    const title = params.get('title');
+    const author = params.get('author');
 
     if (asin) {
       // Display ASIN
@@ -85,7 +90,15 @@
       document.getElementById('bookCover').src = `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SX500_.jpg`;
 
       // Optional dynamic title
-      document.getElementById('bookTitle').textContent = `Amazon Book (ASIN: ${asin})`;
+      if (title) {
+        document.getElementById('bookTitle').textContent = decodeURIComponent(title);
+      } else {
+        document.getElementById('bookTitle').textContent = `Amazon Book (ASIN: ${asin})`;
+      }
+
+      if (author) {
+        document.getElementById('bookAuthor').textContent = `by ${decodeURIComponent(author)}`;
+      }
     } else {
       document.getElementById('asinCode').textContent = 'ASIN not provided';
     }
