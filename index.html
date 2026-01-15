@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Book Download</title>
+  <meta name="description" content="Book landing page generated automatically using Amazon ASIN." />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6">
+    <div class="max-w-5xl w-full grid md:grid-cols-2 gap-10 bg-white rounded-2xl shadow-lg p-8">
+      
+      <!-- Book Cover (Generated from ASIN) -->
+      <div class="flex items-center justify-center">
+        <img 
+          id="bookCover"
+          src=""
+          alt="Amazon Book Cover" 
+          class="rounded-xl shadow-md max-h-[520px]"
+        />
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-col justify-center">
+        <h1 id="bookTitle" class="text-3xl md:text-4xl font-bold mb-4">
+          Amazon Book Download
+        </h1>
+
+        <p class="text-gray-600 mb-6">
+          This landing page is automatically generated using an Amazon ASIN code.
+          Click below to access the official Amazon book page.
+        </p>
+
+        <!-- ASIN Info -->
+        <div class="bg-gray-100 rounded-lg p-4 mb-6">
+          <p class="text-sm text-gray-500">Amazon ASIN</p>
+          <p id="asinCode" class="text-lg font-mono font-semibold">—</p>
+        </div>
+
+        <!-- CTA -->
+        <a 
+          id="downloadBtn"
+          href="#"
+          target="_blank"
+          class="inline-block text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-xl transition"
+        >
+          View / Download on Amazon
+        </a>
+
+        <p class="text-xs text-gray-400 mt-4">
+          * Book data generated using Amazon ASIN reference
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-sm text-gray-400 pb-6">
+    © 2026 Amazon ASIN Landing Page
+  </footer>
+
+  <!-- ASIN Generator Script -->
+  <script>
+    /*
+      Usage:
+      https://yourdomain.com/?asin=B08XXXXXXX
+    */
+
+    const params = new URLSearchParams(window.location.search);
+    const asin = params.get('asin');
+
+    if (asin) {
+      // Display ASIN
+      document.getElementById('asinCode').textContent = asin;
+
+      // Amazon product link
+      const amazonUrl = `https://www.amazon.com/dp/${asin}`;
+      document.getElementById('downloadBtn').href = amazonUrl;
+
+      // Amazon book cover (standard ASIN image pattern)
+      document.getElementById('bookCover').src = `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SX500_.jpg`;
+
+      // Optional dynamic title
+      document.getElementById('bookTitle').textContent = `Amazon Book (ASIN: ${asin})`;
+    } else {
+      document.getElementById('asinCode').textContent = 'ASIN not provided';
+    }
+  </script>
+
+</body>
+</html>
